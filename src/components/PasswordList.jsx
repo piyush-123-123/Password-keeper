@@ -1,7 +1,7 @@
 import PasswordItem from "./PasswordItem";
 
-const PasswordList = ({ passwords,onDeletePassword }) => {
-  if (passwords.length === 0) {
+const PasswordList = (props) => {
+  if (props.passwords.length === 0) {
     return <h4 className="mt-3 text-center">No Passwords Added</h4>;
   }
 
@@ -9,11 +9,12 @@ const PasswordList = ({ passwords,onDeletePassword }) => {
     <div className="mt-4">
       <h3>All Passwords</h3>
 
-      {passwords.map((item) => (
+      {props.passwords.map((item) => (
   <PasswordItem
     key={item.id}
-    password={item}
-    onDeletePassword={onDeletePassword}
+    passwords={item}
+    onDeletePassword={props.onDeletePassword}
+    onEditPassword={props.onEditPassword}
   />
 ))}
     </div>

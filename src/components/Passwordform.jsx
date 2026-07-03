@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card, Form, Button } from "react-bootstrap";
+import { Card, Form, Button, Row ,Col} from "react-bootstrap";
 
 const PasswordForm = (props) => {
     const [title,setTitle]=useState("");
@@ -23,11 +23,13 @@ const PasswordForm = (props) => {
 
     }
   return (
-    <Card className="p-4 shadow-sm">
+    <Card className="p-4 shadow-sm" style={{backgroundColor:"lightgray"}}>
       <h3 className="text-center mb-4">Add Password</h3>
       <Form onSubmit={formSubmitHandler}>
+        <Row>
+            <Col md={6}>
         <Form.Group className="mb-3">
-          <Form.Label>Title</Form.Label>
+          <Form.Label className="fw-bold">Title</Form.Label>
           <Form.Control
             type="text"
             value={title}
@@ -35,20 +37,22 @@ const PasswordForm = (props) => {
             placeholder="Enter title"
           />
         </Form.Group>
-
+         </Col>
+         <Col md={6}>
         <Form.Group className="mb-3">
-          <Form.Label>Password</Form.Label>
+          <Form.Label className="fw-bold">Password</Form.Label>
           <Form.Control
             type="password"
             placeholder="Enter password"
             value={password}
             onChange={(e)=>setPassword(e.target.value)}
-
           />
         </Form.Group>
+        </Col>
 
+</Row>
         <div className="text-center">
-          <Button variant="outline-success" type="submit">
+          <Button variant="success" type="submit">
             Add Password
           </Button>
         </div>
